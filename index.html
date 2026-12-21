@@ -124,7 +124,7 @@ const SEED=()=>{const k=ky(3)+'|',c={},a=(n,o)=>{for(const[i,m,s]of o)c[k+i]=s?[
  rp:{[k+'hn']:{m:962,t:'두바이쫀득쿠키 속재료를 못 만들었어요. 금요일 아침에 먼저 하겠습니다.',left:['두바이쫀득쿠키 속재료']},[k+'sa']:{m:1231,t:'',left:[]},[k+'yj']:{m:1232,t:'저녁에 바게트 찾는 손님이 많았어요.',left:[]}}}};
 const addSeed=()=>{const s=SEED();for(const k of['chk','clock','done','rp'])S[k]={...s[k],...S[k]};S.note=[...S.note,...s.note]};
 // Supabase 연결. 키는 공개용(publishable) 키만 넣는다
-const SB_URL='https://rckvjobskvcpocniuzhq.supabase.co',SB_KEY='__SB_KEY__';
+const SB_URL='https://rckvjobskvcpocniuzhq.supabase.co',SB_KEY='sb_publishable_XBO4HemwwHO9stERhvksnQ_U-fBpYZK';
 const ON=!!(SB_KEY&&!SB_KEY.startsWith('__')&&window.supabase);
 const UI=['who','tab','seg','cat','sm','sb','cr','rw','smp','sd','sp','fd','rq','rt','mo','sel','q','low','cx'];
 const fresh=()=>{const s=init();Object.assign(s,{ppl:[{id:'boss',n:'안상훈',r:'대표'},{id:'dir',n:'안선영',r:'대표'}],pp:{},sched:{},ov:{},ot:[],lv:[],note:[],chk:{},clock:{},done:{},conf:{},rp:{},live:true});return s};
