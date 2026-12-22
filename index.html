@@ -604,11 +604,11 @@ const kitchen=()=>{let o=$('kit');if(!o){o=document.createElement('div');o.id='k
  const nt=(S.note||[]).slice(0,4);
  const card='background:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:0';
  if(CE!=null){o.innerHTML=`<div style="max-width:760px;margin:0 auto;padding:20px">${cntBox()}</div>`;return}
- if(KA){const f=document.activeElement&&document.activeElement.id==='kaq';o.innerHTML=kAsk();kAskAfter(f);return}
+ kProbe();if(KA){const f=document.activeElement&&document.activeElement.id==='kaq';o.innerHTML=kAsk();kAskAfter(f);return}
  o.innerHTML=`<header style="background:#261613;color:#fff;padding:14px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap">
   <div><div style="font-size:14px;color:#ffd466;font-weight:700">선제과 주방</div><div style="font-size:20px;font-weight:700">${d.getMonth()+1}월 ${d.getDate()}일 ${wd(S.day)}요일</div></div>
   <div style="font-size:48px;font-weight:800;line-height:1">${hm(T)}</div>
-  <button data-k="ask" style="min-height:52px;padding:0 20px;border:0;border-radius:999px;background:#ffd466;color:#261613;font-size:19px;font-weight:800">💬 Claude에게 묻기</button>
+  ${KOK?`<button data-k="ask" style="min-height:52px;padding:0 20px;border:0;border-radius:999px;background:#ffd466;color:#261613;font-size:19px;font-weight:800">💬 Claude에게 묻기</button>`:""}
   <div style="flex:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">${crew.map(([p,w])=>`<span style="background:#3d2621;padding:6px 12px;border-radius:999px;font-size:15px">${kEsc(p.n)} ${hm(w.s)}–${hm(w.e)}</span>`).join('')||'<span style="font-size:15px;color:#e8d8cf">오늘 근무자 없음</span>'}</div></header>
  <main style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;padding:18px 26px 26px;align-items:start">
   <section style="${card}"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:24px">다음에 나올 빵</h2><span style="font-size:14px;color:#6b5550">생산 계획</span></div>
@@ -644,7 +644,9 @@ const kSubmit=e=>{e.preventDefault();if(e.target.dataset.f==='cnt'){cntSend();re
 const kWake=async()=>{try{if(!KWL&&navigator.wakeLock){KWL=await navigator.wakeLock.request('screen');KWL.addEventListener('release',()=>{KWL=null})}}catch(e){}};
 
 // ===== 주방 태블릿 'Claude에게 묻기': 질문은 Edge Function 'ask'가 처리(키는 Supabase 비밀 칸에만 있음) =====
-let KA=false,KQ='',KH=[],KB=false,KR=null,KM=false;
+let KA=false,KQ='',KH=[],KB=false,KR=null,KM=false,KOK=false,KCHK=0;
+// 키가 들어 있을 때만 버튼을 보인다 (빈 질문으로 확인 → 비용 없음, 30분마다 다시 확인)
+const kProbe=async()=>{if(!sb||Date.now()-KCHK<18e5)return;KCHK=Date.now();try{const{data}=await sb.functions.invoke('ask',{body:{q:''}});const ok=!!data&&data.error!=='no_key';if(ok!==KOK){KOK=ok;if($('kit'))kitchen()}}catch(e){}};
 const KCHIP=['지금 생크림 몇 개 남았어?','다음에 뭐 구워야 해?','오늘 누구누구 근무야?','버터 실온에 얼마나 꺼내 둬?'];
 const KERR={no_key:'아직 Claude 연결 키가 없어요. 대표님이 설정해야 해요.',limit:'오늘 질문 횟수(60번)를 다 썼어요. 내일 다시 물어봐 주세요.',slow:'조금 천천히요. 1분 뒤에 다시 물어봐 주세요.',bad_key:'Claude 연결 키가 맞지 않아요. 대표님께 알려 주세요.',no_credit:'Claude 사용 충전금이 떨어졌어요. 대표님께 알려 주세요.',busy:'Claude가 바빠요. 잠시 뒤 다시 물어봐 주세요.',denied:'이 기기는 물어볼 수 없어요. 대표님께 등록을 부탁하세요.',bad_q:'질문은 300자 안으로 써 주세요.'};
 const kAsk=()=>{const mic=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
