@@ -298,6 +298,8 @@ function daily(){
  <div class="chart" role="img" aria-label="최근 7일 매출 막대그래프">${wk.map(a=>`<span><em>${a.x?Math.round(a.x.sales/1e4):''}</em><i style="height:${a.x?Math.max(3,a.x.sales/mx*84):2}px" class="${a.i===i?'on':''}"></i>${wd(a.i)}</span>`).join('')}</div><p class="sm">최근 7일 매출, 단위 만 원</p></div>`;
  if(td)h+=`<div class="sec"><h3>지금 챙길 일 ${al.length}건</h3>${al.map(([t,a,v])=>`<button class="li" data-a="${a}" data-v="${v}"><span class="g">${esc(t)}</span><span aria-hidden="true">›</span></button>`).join('')||'<p class="sm">없습니다.</p>'}</div>`;
  if(!off)h+=`<div class="sec"><h3>품목별 판매</h3>${x?.old?oldList(x.raw):(td&&!x?PR:PRA).map(([id,nm])=>{const a=x?.p[id],o=td&&!x&&S.so[K()+id];if(!a)return td&&PR.some(q=>q[0]===id)?`<div class="li" style="min-height:48px"><b class="g">${nm}</b><span class="sm">${o&&o.st!=='in'?`${hm(o.m)} 품절, `:''}생산 ${made(id)}개</span></div>`:'';const pc=a.made?sold(a)/a.made*100:0;return`<div style="padding:10px 0"><div class="row2"><b style="flex:1">${nm}</b><span>${sold(a)} / ${a.made}개</span></div><div class="bar"><i style="left:0;width:${pc}%"></i></div><p class="sm" style="margin-top:4px">${[a.so!=null&&`${hm(a.so)} 품절`,a.fr&&`냉동 ${a.fr}`,a.nx&&`익일 ${a.nx}`,a.ws&&`폐기 ${a.ws}`].filter(Boolean).join(', ')||'남김없이 판매'}</p></div>`}).join('')}</div>`;
+ {const ps=S.sale?.[ky(i)];if(ps?.it?.length){const L=[...ps.it].sort((a,b)=>b[1]-a[1]),mq=L[0][1]||1,ap={};if(x&&!x.old)for(const[id,nm]of PRA){const a=x.p?.[id];if(a)ap[nk(nm)]=sold(a)}
+  h+=`<div class="sec"><h3>포스 상품별 판매</h3><p class="sm">마감 영수증에서 Claude가 읽은 기록${ps.at?` (${esc(ps.at)})`:''}. 합계 ${won(L.reduce((t,r)=>t+(r[2]||0),0))}, ${L.reduce((t,r)=>t+r[1],0)}개</p>${L.map(([n,q,m])=>{const d=ap[nk(n)],df=d!=null&&d!==q;return`<div style="padding:8px 0"><div class="row2"><b style="flex:1">${esc(n)}</b><span>${q}개 · ${won(m||0)}</span></div><div class="bar"><i style="left:0;width:${q/mq*100}%"></i></div>${df?`<p class="sm" style="color:var(--brick)">앱 계산 ${d}개와 ${Math.abs(d-q)}개 차이 (남은 수량 입력 확인)</p>`:''}</div>`}).join('')}${ps.miss?.length?`<p class="sm">못 읽은 줄: ${ps.miss.map(esc).join(', ')}</p>`:''}</div>`}}
  h+=`<div class="sec"><h3>특이사항</h3>${memo.map(m=>`<p style="padding:6px 0">${esc(m)}</p>`).join('')||'<p class="sm">남긴 내용이 없습니다.</p>'}</div>`;
  if(td)h+='<div class="sec"><button class="btn" data-a="seg" data-v="rcm">다음 영업일 생산량 추천 보기</button></div>';
  h+=`<div class="sec"><h3>장부로 보내기</h3><p class="sm">${date(i).getMonth()+1}월 마감 기록과 연장근무 신청을 장부 칸 순서대로 복사합니다. 복사한 글을 Claude 채팅에 붙여 넣으면 장부에 넣습니다.</p><button class="b2" style="width:100%;margin-top:8px" data-a="lcp">${date(i).getMonth()+1}월 장부용 복사</button><textarea id="lcpt" class="f" style="display:none;height:200px;margin-top:10px;padding:12px" readonly aria-label="장부용 기록"></textarea></div>`;
@@ -506,6 +508,7 @@ const rowsOf=()=>{const m=new Map(),p=(c,k,v)=>m.set(c+SEP+k,JSON.stringify(v));
  p('set','main',{rec:S.rec,rot:S.rot,real:S.real});return m};
 const apply=(c,k,v)=>{
  if(c==='real'){if(v&&v.i)REAL=v;return}
+ if(c==='sale'){S.sale??={};if(v==null)delete S.sale[k];else S.sale[k]=v;return}
  if(c==='set'){if(v)for(const x of['rec','rot','real'])if(v[x]!=null)S[x]=v[x];return}
  if(c==='fin'||c==='finm'){if(v==null)delete S.fin[k];else S.fin[k]={...(S.fin[k]||{}),...v};return}
  if(MAP.includes(c)){S[c]??={};if(v==null)delete S[c][k];else S[c][k]=v;return}
