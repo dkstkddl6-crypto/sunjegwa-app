@@ -578,7 +578,8 @@ const expSend=()=>{const t=($('xt')?.value||'').trim();if(!XD.length&&!t)return 
 
 // 오늘 재고 세기: 품목마다 세는 요일(매일/화~일)을 정하고, 마감 때 그날 것만 센다. 숫자는 지금 재고로 미리 채워져 있어 다른 것만 고친다
 const CNTON=true,GD=['','매일','화','수','목','금','토','일'],DAILY=/생크림|우유|버터|요거트/;let CV={},CE=null;
-const gOf=x=>x.g||(DAILY.test(String(x.n).split(' (')[0])?'매일':['화','수','목','금','토'][Math.abs(String(x.id).split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%5]);
+const PACK=/상자|박스|봉투|포장|쇼핑백|케이크판|받침|트레이|컵|뚜껑|빨대|리본|스티커|띠지|비닐|랩|호일|유산지|테이프|용기|포크|생일초|케이크칼/;
+const gOf=x=>x.g||(DAILY.test(String(x.n).split(' (')[0])?'매일':PACK.test(String(x.n).split(' (')[0])?'토':['화','수','목','금','토'][Math.abs(String(x.id).split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7))%5]);
 const todayCnt=()=>{const d=wd(S.day);return S.stock.filter(x=>gOf(x)==='매일'?d!=='월':gOf(x)===d)};
 const FR=['0','.25','.5','.75'],FL={'0':'0','.25':'¼','.5':'½','.75':'¾'},isCt=u=>['개','판','박스','봉','kg','L'].includes(u),stp=u=>u==='g'||u==='ml'?100:1;
 const cntBox=()=>{if(!CNTON||!ON||!(ROLE==='boss'||PERSON))return'';S.cnt||=[];const l=todayCnt();if(!l.length)return'';
