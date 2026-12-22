@@ -556,7 +556,7 @@ const boot=async()=>{if(!ON){rotate();if(S.live)now();draw(1);return}
  }catch(e){booted=false;draw(1);wmsg('저장소에 연결하지 못했습니다. 인터넷을 확인하고 다시 열어 주세요.')}};
 
 // 구매 영수증·입고: 사진이나 글로 올리면 Claude가 새벽에 지출 장부와 재고에 넣는다
-let XD=[];const EXPON=false;
+let XD=[];const EXPON=true;
 const XS={'대기':'Claude 확인 전','반영':'장부·재고에 넣음','확인 필요':'확인 필요'};
 const expBox=()=>{if(!EXPON||!ON||!(ROLE==='boss'||PERSON))return'';S.exp||=[];const nm=w=>P.find(p=>p.id===w)?.n||w;
  const l=S.exp.filter(x=>boss()||x.who===S.who).slice(0,6);
